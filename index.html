@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BolKhata — Voice Udhaar Ledger</title>
+  <style>
+    body { font-family: system-ui, sans-serif; background: #f4f6f8; margin: 0; padding: 16px; color: #1a1a1a; }
+    .container { max-width: 500px; margin: auto; background: #fff; padding: 20px; border-radius: 16px; box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+    h1 { margin: 0 0 4px; font-size: 1.5rem; color: #0f5132; }
+    p.sub { margin: 0 0 16px; color: #555; font-size: 0.9rem; }
+    .mic-btn { width: 100%; padding: 16px; font-size: 1.1rem; font-weight: bold; color: #fff; background: #198754; border: none; border-radius: 12px; cursor: pointer; }
+    .mic-btn.listening { background: #dc3545; }
+    .transcript { margin-top: 12px; padding: 12px; background: #f8f9fa; border-radius: 8px; min-height: 24px; font-style: italic; color: #333; }
+    .manual { display: flex; gap: 8px; margin-top: 12px; }
+    input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
+    button.add { padding: 10px 14px; background: #0d6efd; color: #fff; border: none; border-radius: 8px; font-weight: 600; }
+    .entry { display: flex; justify-content: space-between; align-items: center; padding: 12px 0; border-bottom: 1px solid #eee; }
+    .wa-btn { background: #25D366; color: #fff; text-decoration: none; padding: 6px 10px; border-radius: 6px; font-size: 0.85rem; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>🎙️ BolKhata</h1>
+    <p class="sub">Boliye: <em>"Ramesh ke khate mein 250 rupaye likh do"</em></p>
+    <button id="micBtn" class="mic-btn">🎤 Tap & Speak (Hindi / Hinglish)</button>
+    <div id="transcript" class="transcript">Aapki awaaz yahan dikhegi...</div>
+
+    <div class="manual">
+      <input id="manualInput" placeholder="Or type: Suresh 500 chawal" />
+      <button class="add" onclick="processText(document.getElementById('manualInput').value)">Add</button>
+    </div>
+
+    <h3 style="margin-top:20px;">Udhaar Khata</h3>
+    <div id="ledger"></div>
+  </div>
+
+  <script>
+    const ledger = JSON.parse(localStorage.getItem('bolkhata') || '[]');
+    const ledgerDiv = document.getElementById('ledger');
+    const transcriptDiv = document.getElementById('transcript');
+    const micBtn = document.getElementById('micBtn');
+
+    function render() {
+      ledgerDiv.innerHTML = ledger.length ? '' : '<p style="color:#888;">No entries yet.</p>';
+      ledger.forEach((item) => {
+        const msg = encodeURIComponent(`Namaste ${item.name}, aapka ₹${item.amount} (${item.note}) udhaar baaki hai. - BolKhata`);
+        ledgerDiv.innerHTML += `
+          <div class="entry">
+            <div>
+              <strong>${item.name}</strong> — ₹${item.amount}<br/>
+              <small style="color:#666;">${item.note}</small>
+            </div>
+            <a class="wa-btn" href="https://wa.me{msg}" target="_blank">WhatsApp</a>
+          </div>`;
+      });
+    }
+
+    function processText(text) {
+      if (!text.trim()) return;
+      const amountMatch = text.match(/(\d+)/);
+      const amount = amountMatch ? amountMatch[1] : '100';
+      const words = text.trim().split(/\s+/);
+      const name = words[0].charAt(0).toUpperCase() + words[0].slice(1);
+      ledger.unshift({ name, amount, note: text });
+      localStorage.setItem('bolkhata', JSON.stringify(ledger));
+      document.getElementById('manualInput').value = '';
+      render();
+    }
+
+    const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (SpeechRecognition) {
+      const recognition = new SpeechRecognition();
+      recognition.lang = 'hi-IN';
+      micBtn.onclick = () => {
+        recognition.start();
+        micBtn.textContent = '🔴 Sun raha hoon... Boliye';
+        micBtn.classList.add('listening');
+      };
+      recognition.onresult = (e) => {
+        const spoken = e.results[0][0].transcript;
+        transcriptDiv.textContent = `"${spoken}"`;
+        processText(spoken);
+      };
+      recognition.onend = () => {
+        micBtn.textContent = '🎤 Tap & Speak (Hindi / Hinglish)';
+        micBtn.classList.remove('listening');
+      };
+    } else {
+      transcriptDiv.textContent = 'Voice API not supported in this browser; use text box below.';
+    }
+    render();
+  </script>
+</body>
+</html>
