@@ -27,7 +27,11 @@
     <div id="transcript" class="transcript">Aapki awaaz yahan dikhegi...</div>
 
     <div class="manual">
-      <input id="manualInput" placeholder="Or type: Suresh 500 chawal" />
+      <input id="manualInput"</div>
+<h3 style="margin-top:20px;">Udhaar Khata</h3>
+<div id="ledger"></div>
+</div>
+ placeholder="Or type: Suresh 500 chawal" />
       <button class="add" onclick="processText(document.getElementById('manualInput').value)">Add</button>
 <script>
 const ledger = JSON.parse(localStorage.getItem('bolkhata') || '[]');
