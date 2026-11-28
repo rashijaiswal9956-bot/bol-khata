@@ -36,7 +36,8 @@
   </div>
 
   <script>
-    const ledger = JSON.parse(localStorage.getItem('bolkhata') || '[]');
+    const msg = encodeURIComponent(`Namaste ${item.name}, aapka ₹${item.amount} (${item.note}) udhaar baaki hai. - BolKhata`);
+
     const ledgerDiv = document.getElementById('ledger');
     const transcriptDiv = document.getElementById('transcript');
     const micBtn = document.getElementById('micBtn');
