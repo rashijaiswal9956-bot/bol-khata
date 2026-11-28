@@ -10,7 +10,13 @@
     h1 { margin: 0 0 4px; font-size: 1.5rem; color: #0f5132; }
     p.sub { margin: 0 0 16px; color: #555; font-size: 0.9rem; }
     .mic-btn { width: 100%; padding: 16px; font-size: 1.1rem; font-weight: bold; color: #fff; background: #198754; border: none; border-radius: 12px; cursor: pointer; }
-    .mic-btn.listening { background: #dc3545; }
+        <input id="manualInput" placeholder="Or type: Suresh 500 chawal" />
+    <button class="add" onclick="processText(document.getElementById('manualInput').value)">Add</button>
+  </div>
+  <h3 style="margin-top:20px;">Udhaar Khata</h3>
+  <div id="ledger"></div>
+</div>
+.mic-btn.listening { background: #dc3545; }
     .transcript { margin-top: 12px; padding: 12px; background: #f8f9fa; border-radius: 8px; min-height: 24px; font-style: italic; color: #333; }
     .manual { display: flex; gap: 8px; margin-top: 12px; }
     input { flex: 1; padding: 10px; border: 1px solid #ccc; border-radius: 8px; }
