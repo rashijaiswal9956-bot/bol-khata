@@ -53,12 +53,7 @@ function render() {
       </div>`;
   });
 }
-<div class="entry">
-            <div>
-              <strong>${item.name}</strong> — ₹${item.amount}<br/>
-              <small style="color:#666;">${item.note}</small>
-
-    function processText(text) {
+   function processText(text) {
       if (!text.trim()) return;
       const amountMatch = text.match(/(\d+)/);
       const amount = amountMatch ? amountMatch[1] : '100';
