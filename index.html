@@ -29,26 +29,27 @@
     <div class="manual">
       <input id="manualInput" placeholder="Or type: Suresh 500 chawal" />
       <button class="add" onclick="processText(document.getElementById('manualInput').value)">Add</button>
-    </div>
+<script>
+const ledger = JSON.parse(localStorage.getItem('bolkhata') || '[]');
+const ledgerDiv = document.getElementById('ledger');
+const transcriptDiv = document.getElementById('transcript');
+const micBtn = document.getElementById('micBtn');
 
-    <h3 style="margin-top:20px;">Udhaar Khata</h3>
-    <div id="ledger"></div>
-  </div>
-
-  <script>
+function render() {
+  ledgerDiv.innerHTML = ledger.length ? '' : '<p style="color:#888;">No entries yet.</p>';
+  ledger.forEach((item) => {
     const msg = encodeURIComponent(`Namaste ${item.name}, aapka ₹${item.amount} (${item.note}) udhaar baaki hai. - BolKhata`);
-
-    const ledgerDiv = document.getElementById('ledger');
-    const transcriptDiv = document.getElementById('transcript');
-    const micBtn = document.getElementById('micBtn');
-
-    function render() {
-      ledgerDiv.innerHTML = ledger.length ? '' : '<p style="color:#888;">No entries yet.</p>';
-      <a class="wa-btn" href="https://wa.me{msg}" target="_blank">WhatsApp</a>
-
- encodeURIComponent(`Namaste ${item.name}, aapka ₹${item.amount} (${item.note}) udhaar baaki hai. - BolKhata`);
-        ledgerDiv.innerHTML += `
-          <div class="entry">
+    ledgerDiv.innerHTML += `
+      <div class="entry">
+        <div>
+          <strong>${item.name}</strong> — ₹${item.amount}<br/>
+          <small style="color:#666;">${item.note}</small>
+        </div>
+        <a class="wa-btn" href="https://wa.me{msg}" target="_blank">WhatsApp</a>
+      </div>`;
+  });
+}
+<div class="entry">
             <div>
               <strong>${item.name}</strong> — ₹${item.amount}<br/>
               <small style="color:#666;">${item.note}</small>
