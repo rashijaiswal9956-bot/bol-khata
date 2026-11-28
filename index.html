@@ -27,11 +27,10 @@
     <div id="transcript" class="transcript">Aapki awaaz yahan dikhegi...</div>
 
   <input id="manualInput" placeholder="Or type: Suresh 500 chawal" />
-<button class="add" 
+<button class="add" onclick="processText(document.getElementById('manualInput').value)">Add</button>
 <h3 style="margin-top:20px;">Udhaar Khata</h3>
 <div id="ledger"></div>
 </div>
-  "processText(document.getElementById('manualInput').value)">Add</button>
 <script>
 const ledger = JSON.parse(localStorage.getItem('bolkhata') || '[]');
 const ledgerDiv = document.getElementById('ledger');
@@ -49,9 +48,8 @@ function render() {
           <small style="color:#666;">${item.note}</small>
         </div>
         <a class="wa-btn"
-   href="https://wa.me{msg}"
-
- target="_blank">WhatsApp</a>
+      href="https://wa.me{msg}"
+target="_blank">WhatsApp</a>
       </div>`;
   });
 }
