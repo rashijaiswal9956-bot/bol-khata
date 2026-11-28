@@ -44,7 +44,8 @@
     function render() {
       ledgerDiv.innerHTML = ledger.length ? '' : '<p style="color:#888;">No entries yet.</p>';
       ledger.forEach((item) => {
-        const msg = encodeURIComponent(`Namaste ${item.name}, aapka ₹${item.amount} (${item.note}) udhaar baaki hai. - BolKhata`);
+        href="https://wa.me{msg}"
+ encodeURIComponent(`Namaste ${item.name}, aapka ₹${item.amount} (${item.note}) udhaar baaki hai. - BolKhata`);
         ledgerDiv.innerHTML += `
           <div class="entry">
             <div>
